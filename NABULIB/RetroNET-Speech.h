@@ -4,7 +4,7 @@
 // DJ Sures (c) 2026
 // https://nabu.ca
 //
-// Last updated on v2026.11.29.00
+// Last updated on v2026.11.29.01 (250 phrases, requires adapter 2026.11.29.01)
 //
 // Get latest copy and examples from: https://github.com/DJSures/NABU-LIB
 //
@@ -65,9 +65,9 @@
 //              adapter never answers the other sr_ functions and the NABU would hang.
 //
 //   uint8_t  sr_init()
-//              Starts the adapter's speech recognizer with no phrases, dictation off,
-//              listening on and a minimum confidence of SR_DEFAULT_CONFIDENCE.
-//              Calling it again starts over (every phrase is forgotten).
+//              Starts the adapter's speech recognizer with no phrases, dictation off
+//              and listening on. Calling it again starts over (every phrase is
+//              forgotten). The minimum confidence is the user's adapter setting.
 //
 //   uint8_t  sr_stop()
 //              Stops listening, releases the PC's microphone and forgets every phrase.
@@ -109,8 +109,10 @@
 //              NABU talks (speech synthesis) or plays loud sound so it doesn't hear itself.
 //
 //   uint8_t  sr_setMinConfidence(uint8_t percent)
-//              Results below percent (0-100) are ignored. Raise it if random noise
-//              triggers phrases, lower it if the player has to repeat themselves.
+//              DEPRECATED, don't call it. The minimum confidence is a user setting in
+//              the adapter (Settings > Speech, tuned with its Test), the same for every
+//              program. The adapter ignores this and returns SR_OK. sr_getStatus()
+//              reports the user's value in minConfidence.
 //
 //   uint8_t  sr_setDictation(bool on)
 //              true also listens for free-form speech. Anything said that isn't one of the
@@ -148,7 +150,7 @@
 // The minimum Internet Adapter version that understands the speech command.
 // Define your own value before including this file to override it.
 #ifndef SR_MIN_IA_VERSION
-#define SR_MIN_IA_VERSION "2026.11.29.00"
+#define SR_MIN_IA_VERSION "2026.11.29.01"
 #endif
 
 // The version of this library, sent to the adapter by sr_init()
@@ -158,10 +160,10 @@
 // Limits
 // **************************************************************************
 
-#define SR_MAX_PHRASES          128   // phrases per sr_init() / sr_clearPhrases()
+#define SR_MAX_PHRASES          250   // phrases per sr_init() / sr_clearPhrases()
 #define SR_MAX_PHRASE_LEN       255   // characters per phrase, including alternates
 #define SR_TEXT_SIZE            64    // SrResult.text, sr_getLastError, sr_getPhraseText
-#define SR_DEFAULT_CONFIDENCE   50    // minimum confidence after sr_init()
+#define SR_DEFAULT_CONFIDENCE   50    // the adapter setting's default (the user can change it)
 
 // **************************************************************************
 // Phrase indexes with a special meaning
@@ -354,8 +356,9 @@ bool sr_isSupported() {
 
 // -----------------------------------------------------------
 // Starts the adapter's speech recognizer. Every phrase from an
-// earlier sr_init() is forgotten, dictation is off, listening is
-// on and the minimum confidence is SR_DEFAULT_CONFIDENCE.
+// earlier sr_init() is forgotten, dictation is off and listening
+// is on. How sure the recognizer must be (the minimum confidence)
+// is the user's setting in the adapter, not the program's.
 //
 // Listening starts as soon as the first phrase is added.
 //
@@ -537,11 +540,14 @@ uint8_t sr_setListening(bool listening) {
 }
 
 // -----------------------------------------------------------
-// Results the recognizer is less than percent (0-100) sure of
-// are ignored. sr_init() sets SR_DEFAULT_CONFIDENCE (50).
+// DEPRECATED - don't call this in new programs.
 //
-// Raise it (70-80) if background noise triggers phrases, lower it
-// (30-40) if players have to repeat themselves.
+// The minimum confidence is a user setting in the Internet
+// Adapter (Settings > Speech, tuned with its Test button) and is
+// the same for every program, because it depends on the user's
+// voice, microphone and room, not on the program. The adapter
+// ignores this command and returns SR_OK. It's kept so programs
+// that already call it still build and run.
 // -----------------------------------------------------------
 uint8_t sr_setMinConfidence(uint8_t percent) {
 
