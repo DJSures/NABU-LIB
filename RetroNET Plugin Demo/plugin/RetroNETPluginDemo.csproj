@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RetroNET Plugin Demo: the Internet Adapter plugin (id 0x0001) behind the NABU program
+       "RetroNET Plugin Demo" in this folder's parent.
+
+       Debug builds copy the dll into the adapter's plugins folder (restart the adapter to load
+       it). Upload the Release build (bin/Release/net10.0/RetroNETPluginDemo.dll) to nabu.ca. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>RetroNETPluginDemo</AssemblyName>
+    <RootNamespace>RetroNETPluginDemo</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- Raise for every release: adapters only update to a higher version -->
+    <Version>1.0.0</Version>
+
+    <AssemblyTitle>RetroNET Plugin Demo</AssemblyTitle>
+    <Company>DJ Sures</Company>
+    <Description>Sample plugin for the RetroNET Plugin Demo: your PC draws fractals for the NABU, fetches Wikipedia, and reports on itself.</Description>
+
+    <!-- The file name the adapter looks for: the plugin id in hex -->
+    <NabuPluginFile>0x0001</NabuPluginFile>
+    <NabuPluginsFolder Condition="'$(NabuPluginsFolder)' == ''">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))\NABU Internet Adapter\Plugins</NabuPluginsFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Private=false: the adapter supplies the SDK at run time. Never ship your own copy. -->
+    <Reference Include="NABU.IA.PluginSDK">
+      <HintPath>lib\NABU.IA.PluginSDK.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="lib\**" />
+    <Compile Remove="test\**" />
+    <None Remove="test\**" />
+  </ItemGroup>
+
+  <!-- Debug builds go straight into the adapter's plugins folder (+ pdb for line numbers) -->
+  <Target Name="CopyToNabuPlugins" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(NabuPluginsFolder)\$(NabuPluginFile).dll" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFiles="$(NabuPluginsFolder)\$(NabuPluginFile).pdb" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+
+    <Message Importance="high" Text="Plugin installed: $(NabuPluginsFolder)\$(NabuPluginFile).dll" />
+  </Target>
+
+</Project>

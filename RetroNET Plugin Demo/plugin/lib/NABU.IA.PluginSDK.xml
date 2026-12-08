@@ -1,0 +1,303 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>NABU.IA.PluginSDK</name>
+    </assembly>
+    <members>
+        <member name="T:NABU.IA.PluginSDK.INabuConnection">
+            <summary>
+            The byte stream to one NABU, as seen by a plugin. Implemented by the Internet Adapter.
+            Multi-byte numbers are little-endian, like the rest of the RetroNET protocol. Every
+            read blocks until the NABU sends the bytes; a dropped connection throws.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuConnection.IsSerial">
+            <summary>
+            True for a real NABU on a serial port, false for an emulator over TCP.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuConnection.BytesToRead">
+            <summary>
+            Bytes from the NABU that are waiting to be read.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuConnection.PendingWriteBytes">
+            <summary>
+            Bytes written but not yet sent down the serial port. Always 0 for TCP. Lets a long
+            transfer keep the serial buffer short.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadByte">
+            <summary>
+            Reads one byte.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadBytes(System.Int32)">
+            <summary>
+            Reads exactly <paramref name="count"/> bytes.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadInt16">
+            <summary>
+            Reads a little-endian int16.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadUInt16">
+            <summary>
+            Reads a little-endian uint16.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadInt32">
+            <summary>
+            Reads a little-endian int32.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadUInt32">
+            <summary>
+            Reads a little-endian uint32.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadString(System.Int32)">
+            <summary>
+            Reads <paramref name="length"/> ASCII characters.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ReadLengthPrefixedString">
+            <summary>
+            Reads a uint8 length, then that many ASCII characters.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteByte(System.Byte)">
+            <summary>
+            Writes one byte.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteBytes(System.Byte[])">
+            <summary>
+            Writes all of <paramref name="bytes"/>.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteBytes(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Writes <paramref name="count"/> bytes of <paramref name="bytes"/> starting at <paramref name="offset"/>.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteInt16(System.Int16)">
+            <summary>
+            Writes a little-endian int16.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteUInt16(System.UInt16)">
+            <summary>
+            Writes a little-endian uint16.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteInt32(System.Int32)">
+            <summary>
+            Writes a little-endian int32.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteUInt32(System.UInt32)">
+            <summary>
+            Writes a little-endian uint32.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteString(System.String)">
+            <summary>
+            Writes ASCII text with no length or terminator.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.WriteLengthPrefixedString(System.String)">
+            <summary>
+            Writes a uint8 length, then the ASCII text. Text longer than 255 characters is cut.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.ClearInputBuffer">
+            <summary>
+            Throws away whatever the NABU has sent that hasn't been read yet.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuConnection.Log(System.String)">
+            <summary>
+            Writes a line to the Internet Adapter's log, prefixed with the plugin's id and name.
+            </summary>
+        </member>
+        <member name="T:NABU.IA.PluginSDK.INabuPluginHost">
+            <summary>
+            What the Internet Adapter offers a plugin outside of a NABU connection. Implemented by
+            the Internet Adapter and passed to <see cref="M:NABU.IA.PluginSDK.NabuPlugin.OnLoaded(NABU.IA.PluginSDK.INabuPluginHost)"/>.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuPluginHost.PluginId">
+            <summary>
+            This plugin's id.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuPluginHost.PluginVersion">
+            <summary>
+            This plugin's version (its AssemblyVersion).
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuPluginHost.AdapterVersion">
+            <summary>
+            The Internet Adapter's version, e.g. "2026.12.07.00".
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuPluginHost.SdkVersion">
+            <summary>
+            The plugin SDK version the Internet Adapter ships.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuPluginHost.DataFolder">
+            <summary>
+            A folder this plugin may keep its own files in. Created on first use and kept when
+            the plugin is updated.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.INabuPluginHost.StoreFolder">
+            <summary>
+            The RetroNET store folder NABU programs see through the file store commands.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.INabuPluginHost.Log(System.String)">
+            <summary>
+            Writes a line to the Internet Adapter's log, prefixed with the plugin's id and name.
+            </summary>
+        </member>
+        <member name="T:NABU.IA.PluginSDK.NabuPlugin">
+             <summary>
+             The entry point of a plugin. A plugin dll has one public, non-abstract class that
+             derives from this and has a public parameterless constructor. The Internet Adapter
+             creates it once, the first time a NABU asks for the plugin's id, and keeps it until the
+             adapter closes.
+            
+             This is an abstract class rather than an interface on purpose: new virtual members can
+             be added in later SDK versions without breaking plugins that were already built.
+             </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.NabuPlugin.Name">
+            <summary>
+            Short name shown in the adapter's log and returned to the NABU by the manager's
+            name query. Keep it under 32 characters.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.NabuPlugin.Description">
+            <summary>
+            Optional one-line description.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPlugin.OnLoaded(NABU.IA.PluginSDK.INabuPluginHost)">
+            <summary>
+            Called once after the plugin is created, before any session. Keep the host if you
+            need its folders or log later.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPlugin.CreateSession(NABU.IA.PluginSDK.INabuConnection)">
+            <summary>
+            Called the first time a NABU connection uses this plugin. Return a new session that
+            holds that connection's state. Each serial port or TCP connection gets its own.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPlugin.OnShutdown">
+            <summary>
+            Called once when the Internet Adapter is closing.
+            </summary>
+        </member>
+        <member name="T:NABU.IA.PluginSDK.NabuPluginIdAttribute">
+            <summary>
+            Declares the 16-bit plugin id of this assembly. Every plugin must have exactly one:
+            <code>[assembly: NabuPluginId(0x0001)]</code>
+            The id is what a NABU program sends after the 0xF2 command byte, and it names the file
+            the Internet Adapter stores the plugin as (Plugins\0x0001.dll). Ids are handed out on
+            nabu.ca; see <see cref="T:NABU.IA.PluginSDK.PluginSdk"/> for the reserved ranges.
+            The Internet Adapter and nabu.ca read this attribute straight from the dll's metadata
+            without loading it, so keep it a plain literal.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.NabuPluginIdAttribute.Id">
+            <summary>
+            The plugin's id.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPluginIdAttribute.#ctor(System.UInt16)">
+            <param name="id">The plugin's id, 0x0001 - 0xFFFF.</param>
+        </member>
+        <member name="T:NABU.IA.PluginSDK.NabuPluginSession">
+            <summary>
+            One NABU connection's use of a plugin. Holds whatever per-NABU state the plugin needs
+            (open handles, buffers, sockets...). Calls for one session always come from the same
+            connection thread, one at a time, so a session needs no locking of its own.
+            </summary>
+        </member>
+        <member name="P:NABU.IA.PluginSDK.NabuPluginSession.Connection">
+            <summary>
+            The NABU this session talks to.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPluginSession.#ctor(NABU.IA.PluginSDK.INabuConnection)">
+            <param name="connection">The connection passed to <see cref="M:NABU.IA.PluginSDK.NabuPlugin.CreateSession(NABU.IA.PluginSDK.INabuConnection)"/>.</param>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPluginSession.HandleCommand">
+             <summary>
+             Handles one request. The Internet Adapter has already read 0xF2 and the plugin id;
+             everything after that is yours. Read exactly what the NABU sends and write exactly
+             what it expects back: the byte stream has no framing, so reading too much or too
+             little throws every later command out of step.
+            
+             Return when the request is done. Throwing an exception logs it, clears the input
+             buffer and carries on with the next command.
+             </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPluginSession.OnNabuReset">
+            <summary>
+            The NABU was reset (it sent the Init sequence). Close anything that belonged to the
+            program that was running. The session itself stays in use.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.NabuPluginSession.OnDisconnected">
+            <summary>
+            The connection closed. Release everything; the session is never used again.
+            </summary>
+        </member>
+        <member name="T:NABU.IA.PluginSDK.PluginSdk">
+            <summary>
+            Protocol constants shared by the Internet Adapter, nabu.ca and plugins.
+            </summary>
+        </member>
+        <member name="F:NABU.IA.PluginSDK.PluginSdk.COMMAND_BYTE">
+            <summary>
+            The RetroNET command byte that hands the rest of a request to a plugin. The NABU
+            sends 0xF2, then the plugin id as a little-endian uint16, then whatever the plugin
+            defines.
+            </summary>
+        </member>
+        <member name="F:NABU.IA.PluginSDK.PluginSdk.MANAGER_ID">
+            <summary>
+            Id 0x0000 is the Internet Adapter's own plugin manager (status / name queries). It is
+            never a real plugin.
+            </summary>
+        </member>
+        <member name="F:NABU.IA.PluginSDK.PluginSdk.LOCAL_ID_FIRST">
+            <summary>
+            Ids from here up to <see cref="F:NABU.IA.PluginSDK.PluginSdk.LOCAL_ID_LAST"/> are for local development. The
+            Internet Adapter never downloads or updates them and nabu.ca won't publish them, so
+            a plugin under test in the Plugins folder is never overwritten.
+            </summary>
+        </member>
+        <member name="F:NABU.IA.PluginSDK.PluginSdk.LOCAL_ID_LAST">
+            <summary>
+            Last id of the local development range.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.PluginSdk.IsLocalId(System.UInt16)">
+            <summary>
+            True for ids in the local development range.
+            </summary>
+        </member>
+        <member name="M:NABU.IA.PluginSDK.PluginSdk.FileNameOf(System.UInt16)">
+            <summary>
+            The file name a plugin is stored as, e.g. 0x0001.dll.
+            </summary>
+        </member>
+    </members>
+</doc>
